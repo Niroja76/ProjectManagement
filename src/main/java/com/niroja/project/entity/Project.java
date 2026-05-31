@@ -34,8 +34,4 @@ public class Project {
     @NotBlank(message = "Project status is required")
     private String projectStatus;
 
-    // One Project -> Many Tasks
-    @OneToMany(mappedBy = "project",
-            cascade = CascadeType.ALL)
-    private List<Task> tasks;
 }
