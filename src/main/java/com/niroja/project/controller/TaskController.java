@@ -1,42 +1,64 @@
 package com.niroja.project.controller;
 
 import com.niroja.project.dto.TaskDTO;
+import com.niroja.project.response.ApiResponse;
 import com.niroja.project.service.TaskService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
 
 @RestController
 @RequestMapping("/api/tasks")
+@RequiredArgsConstructor
 public class TaskController {
 
-    @Autowired
-    private TaskService service;
+    private final TaskService service;
 
     @PostMapping
-    public TaskDTO create(@RequestBody TaskDTO dto) {
-        return service.create(dto);
+    public ResponseEntity<ApiResponse<TaskDTO>> create(
+            @Valid @RequestBody TaskDTO dto) {
+        TaskDTO saved = service.create(dto);
+        return new ResponseEntity<>(
+                ApiResponse.success("Task created successfully", saved),
+                HttpStatus.CREATED);
     }
 
     @GetMapping("/{id}")
-    public TaskDTO getById(@PathVariable Long id) {
-        return service.getById(id);
+    public ResponseEntity<ApiResponse<TaskDTO>> getById(
+            @PathVariable Long id) {
+        TaskDTO task = service.getById(id);
+        return ResponseEntity.ok(
+                ApiResponse.success("Task fetched successfully", task));
     }
 
-    @GetMapping
-    public List<TaskDTO> getAll() {
-        return service.getAll();
-    }
+        @GetMapping
+        public ResponseEntity<ApiResponse<Page<TaskDTO>>> getAll(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size,
+        @RequestParam(defaultValue = "taskId") String sortBy) {
+            Page<TaskDTO> tasks = service.getAllTasks(page, size, sortBy);
+            return ResponseEntity.ok(
+                ApiResponse.success("Tasks fetched successfully", tasks));
+}
 
     @PutMapping("/{id}")
-    public TaskDTO update(@PathVariable Long id, @RequestBody TaskDTO dto) {
-        return service.update(id, dto);
+    public ResponseEntity<ApiResponse<TaskDTO>> update(
+            @PathVariable Long id,
+            @Valid @RequestBody TaskDTO dto) {
+        TaskDTO updated = service.update(id, dto);
+        return ResponseEntity.ok(
+                ApiResponse.success("Task updated successfully", updated));
     }
 
     @DeleteMapping("/{id}")
-    public String delete(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> delete(
+            @PathVariable Long id) {
         service.delete(id);
-        return "Deleted successfully";
+        return ResponseEntity.ok(
+                ApiResponse.success("Task deleted successfully", null));
     }
+
 }

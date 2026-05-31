@@ -5,7 +5,6 @@ import lombok.*;
 
 @Entity
 @Table(name = "team_members")
-
 @Getter
 @Setter
 @NoArgsConstructor
@@ -18,8 +17,7 @@ public class TeamMember {
     private Long memberId;
 
     private String name;
-
     private String email;
-
     private String role;
+    private String department;
 }

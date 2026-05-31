@@ -8,7 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import org.springframework.data.domain.Page;
 import java.util.List;
 
 @RestController
@@ -35,13 +35,14 @@ public class ProjectController {
                 ApiResponse.success("Project fetched successfully", projectDTO));
     }
 
-    @GetMapping
-    public ResponseEntity<ApiResponse<List<ProjectDTO>>> getAllProjects() {
-        List<ProjectDTO> projects = projectService.getAllProjects();
-        return ResponseEntity.ok(
-                ApiResponse.success("Projects fetched successfully", projects));
-    }
-
+  @GetMapping
+public ResponseEntity<ApiResponse<Page<ProjectDTO>>> getAllProjects(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size,
+        @RequestParam(defaultValue = "projectId") String sortBy) {
+    Page<ProjectDTO> projects = projectService.getAllProjects(page, size, sortBy);
+    return ResponseEntity.ok(ApiResponse.success("Projects fetched", projects));
+}
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<ProjectDTO>> updateProject(
             @PathVariable("id") Long projectId,

@@ -1,24 +1,15 @@
 package com.niroja.project.service;
 
 import com.niroja.project.dto.ProjectDTO;
-
+import org.springframework.data.domain.Page;
 import java.util.List;
 
 public interface ProjectService {
 
-    // Create Project
     ProjectDTO createProject(ProjectDTO projectDTO);
-
-    // Update Project
-    ProjectDTO updateProject(Long projectId,
-                             ProjectDTO projectDTO);
-
-    // Delete Project
+    ProjectDTO updateProject(Long projectId, ProjectDTO projectDTO);
     void deleteProject(Long projectId);
-
-    // Get Project By ID
     ProjectDTO getProjectById(Long projectId);
-
-    // Get All Projects
     List<ProjectDTO> getAllProjects();
+    Page<ProjectDTO> getAllProjects(int page, int size, String sortBy);
 }
