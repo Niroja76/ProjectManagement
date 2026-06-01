@@ -75,3 +75,50 @@ All responses follow this structure:
 
 ## Database Schema
 Tables: projects, tasks, team_members
+
+## Screenshots
+
+### Create Project
+![Create Project](screenshots/project/createProject.png)
+
+### Get All Projects
+![Get All Projects](screenshots/project/getAllProject.png)
+
+### Get Projects
+![Get Projects](screenshots/project/getProject.png)
+
+### Delete Projects
+![Delete Projects](screenshots/project/deleteProject.png)
+
+### Update Projects
+![Update Projects](screenshots/project/updateProject.png)
+
+### Create Task
+![Create Task](screenshots/project/createTask.png)
+
+### Get All Task
+![Get All Task](screenshots/project/getAllTask.png)
+
+### Get Task
+![Get Task](screenshots/project/getTask.png)
+
+### Delete Task
+![Delete Task](screenshots/project/deleteTask.png)
+
+### Update Task
+![Update Task](screenshots/project/updateTask.png)
+
+### Create Team Member
+![Create Team Member](screenshots/team-member/createMember.png)
+
+### Get All Team Member
+![Get All Team Member](screenshots/team-member/getAllMember.png)
+
+### Get Team Member
+![Get Team Member](screenshots/team-member/getMember.png)
+
+### Delete Team Member
+![Delete Team Member](screenshots/team-member/deleteMember.png)
+
+### Update Team Member
+![Update Team Member](screenshots/team-member/updateMember.png)
